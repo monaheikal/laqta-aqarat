@@ -14,6 +14,7 @@
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
@@ -87,13 +88,14 @@ button{font-family:inherit}
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 14px}
 .toolbar__count{font-size:13.5px;color:var(--muted)}
 .toolbar__count strong{color:var(--ink);font-size:16px}
-.toolbar__controls{display:flex;gap:8px;flex:1 1 100%;overflow-x:auto;scrollbar-width:none}
+.toolbar__controls{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
 .toolbar__controls::-webkit-scrollbar{display:none}
 .toolbar select{
   font-family:inherit;font-size:13.5px;color:var(--ink);
   background:#fff;border:1px solid var(--line);border-radius:11px;
-  padding:9px 12px;min-width:0;flex:1 0 auto;
+  padding:9px 12px;min-width:0;flex:1 1 46%;
 }
+@media (min-width:720px){.toolbar select{flex:0 0 auto;min-width:150px}}
 
 /* ---------- grid & cards ---------- */
 .grid{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:8px}
