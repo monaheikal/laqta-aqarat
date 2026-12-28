@@ -1,4 +1,4 @@
-const CACHE = 'laqta-aqarat-v1';
+const CACHE = 'laqta-aqarat-v2';
 const SHELL = [
   './',
   'index.html',

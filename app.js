@@ -397,11 +397,9 @@ async function init(){
     if (state.all.some(p => String(p.id) === id)) setTimeout(() => openSheet(id), 300);
   }
 
-  // Service worker
+  // Service worker (بيتسجل على طول — لو استنينا حدث load ممكن يكون فات)
   if ('serviceWorker' in navigator){
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    });
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 }
 
