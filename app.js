@@ -228,7 +228,7 @@ function render(){
   grid.innerHTML = list.map(cardHtml).join('');
   $('#empty').hidden = list.length > 0;
   $('#count').textContent = list.length;
-  $('#countWord').textContent = list.length === 1 ? 'أرض' : 'أراضي';
+  $('#countWord').textContent = list.length === 1 ? 'أرض للبيع' : 'أراضٍ للبيع';
   $$('.card img').forEach(img => img.addEventListener('error', () => {
     img.closest('.card__media').style.background = '#E8E2D6';
     img.remove();
