@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لقطة للعقارات — أراضي وشقق ومزارع في الحصن وإربد</title>
-<meta name="description" content="كتالوج عقارات لقطة للعقارات: أراضي وشقق ومزارع في الحصن وإربد، بالمساحة والسعر والموقع على الخريطة، واستفسار مباشر على واتساب.">
+<title>لقطة للعقارات — أراضي للبيع في الحصن وإربد</title>
+<meta name="description" content="كتالوج أراضي لقطة للعقارات: أراضٍ سكنية وزراعية وتجارية في الحصن وإربد، بالمساحة والسعر والموقع على الخريطة، واستفسار مباشر على واتساب.">
 <meta name="theme-color" content="#0F4C3A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
       </svg>
       <span class="brand__text">
         <strong>لقطة للعقارات</strong>
-        <small>أراضي وشقق ومزارع — الحصن وإربد</small>
+        <small>أراضي للبيع — الحصن وإربد</small>
       </span>
     </a>
     <a class="header-call" id="headerCall" href="#" aria-label="اتصال">
@@ -46,26 +46,33 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1>أرضك أو شقتك عندنا<br><span>اختار من الكتالوج وشوف الموقع على الخريطة</span></h1>
-      <p class="hero__sub">كل عقار بكارت: الصور، المساحة، السعر، والمنطقة — والاستفسار على واتساب برسالة جاهزة.</p>
+      <h1>أرضك عندنا<br><span>اختار من الكتالوج وشوف الموقع على الخريطة</span></h1>
+      <p class="hero__sub">كل أرض بكارت: الصور، المساحة، السعر، والمنطقة — والاستفسار على واتساب برسالة جاهزة.</p>
       <div class="search">
         <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
         <input id="q" type="search" placeholder="دوّر على منطقة أو عنوان… مثال: الحصن، شارع الجامعة" autocomplete="off" aria-label="بحث">
       </div>
-      <div class="chips" id="typeChips" role="group" aria-label="نوع العقار">
+      <div class="chips" id="typeChips" role="group" aria-label="نوع الأرض">
         <button class="chip is-active" data-type="all">الكل</button>
-        <button class="chip" data-type="أرض">أراضي</button>
-        <button class="chip" data-type="شقة">شقق</button>
-        <button class="chip" data-type="مزرعة">مزارع</button>
+        <button class="chip" data-type="سكني">سكني</button>
+        <button class="chip" data-type="زراعي">زراعي</button>
+        <button class="chip" data-type="تجاري">تجاري</button>
       </div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="toolbar">
-      <div class="toolbar__count"><strong id="count">…</strong> <span id="countWord">عقار</span></div>
+      <div class="toolbar__count"><strong id="count">…</strong> <span id="countWord">أرض</span></div>
       <div class="toolbar__controls">
         <select id="region" aria-label="المنطقة"><option value="all">كل المناطق</option></select>
+        <select id="area" aria-label="المساحة">
+          <option value="all">أي مساحة</option>
+          <option value="0-600">أقل من 600 م²</option>
+          <option value="600-1500">600 – 1,500 م²</option>
+          <option value="1500-3500">1,500 – 3,500 م²</option>
+          <option value="3500-999999999">أكبر من 3,500 م²</option>
+        </select>
         <select id="price" aria-label="السعر">
           <option value="all">أي سعر</option>
           <option value="0-35000">أقل من 35,000</option>
@@ -100,8 +107,8 @@
   <section class="wrap cta">
     <div class="cta__box">
       <div>
-        <strong>عندك أرض أو شقة بدك تبيعها؟</strong>
-        <p>ابعتلنا التفاصيل وصور العقار، وبننزّله على الكتالوج.</p>
+        <strong>عندك أرض بدك تبيعها؟</strong>
+        <p>ابعتلنا تفاصيل الأرض وصورها، وبننزّلها على الكتالوج.</p>
       </div>
       <a class="btn btn--wa" id="ctaWa" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3 4c-.3 0-.7.1-.9.4-.3.4-.7 1-.7 1.9 0 1 .7 2 .8 2.1.1.2 1.4 2.3 3.5 3.1 1.7.7 2 .6 2.4.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.5-.3-1.4-.7c-.2 0-.4 0-.5.2l-.6.7c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>
@@ -152,6 +159,6 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

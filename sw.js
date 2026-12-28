@@ -1,4 +1,4 @@
-const CACHE = 'laqta-aqarat-v2';
+const CACHE = 'laqta-aqarat-v3';
 const SHELL = [
   './',
   'index.html',
@@ -9,11 +9,10 @@ const SHELL = [
   'icons/icon-512.png',
   'img/prop1.jpg',
   'img/prop2.jpg',
-  'img/prop3.jpg',
-  'img/prop4.jpg',
   'img/prop5.jpg',
-  'img/prop6.jpg',
-  'img/prop7.jpg'
+  'img/com1.jpg',
+  'img/com2.jpg',
+  'img/olive.jpg'
 ];
 
 self.addEventListener('install', e => {

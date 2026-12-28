@@ -13,27 +13,27 @@ const DEFAULT_SETTINGS = {
 };
 
 const FALLBACK_PROPERTIES = [
-  {id:'p1', type:'أرض', title:'أرض سكنية على شارعين', region:'الحصن - حي الجراح', size:500, price:32000,
+  {id:'p1', type:'سكني', title:'أرض سكنية على شارعين', region:'الحصن - حي الجراح', size:500, price:32000,
    desc:'أرض سكنية مفروزة، على شارعين 8 و6 متر، قريبة من المسجد والخدمات. جاهزة للبناء فوراً، تنظيم سكني ب.',
    images:['img/prop1.jpg','img/prop5.jpg'], lat:32.4925, lng:35.8803, status:'متاح'},
-  {id:'p2', type:'أرض', title:'أرض زراعية 4 دونم', region:'الحصن - طريق كفر عان', size:4000, price:45000,
+  {id:'p2', type:'زراعي', title:'أرض زراعية 4 دونم زيتون', region:'الحصن - طريق كفر عان', size:4000, price:45000,
    desc:'أربعة دونمات مزروعة زيتون، بئر ماء قريب، وصول مباشر من الطريق المعبد. مناسبة للزراعة أو الاستثمار.',
-   images:['img/prop2.jpg'], lat:32.4720, lng:35.9010, status:'متاح'},
-  {id:'p3', type:'شقة', title:'شقة 130 م² طابق أول', region:'إربد - الحصن الجديدة', size:130, price:38000,
-   desc:'ثلاث غرف نوم وصالة ومطبخ راكب وحمامين، تشطيب حديث، مصعد وموقف سيارة. سكنية هادئة قريبة من المدارس.',
-   images:['img/prop3.jpg','img/prop7.jpg'], lat:32.5100, lng:35.8700, status:'متاح'},
-  {id:'p4', type:'مزرعة', title:'مزرعة 3 دونم مع بيت حجر', region:'الحصن - السرو', size:3000, price:78000,
-   desc:'مزرعة مسوّرة بالكامل، بيت حجر 90 م²، خزان ماء، أشجار زيتون وتين، ومصدر ماء خاص.',
-   images:['img/prop4.jpg'], lat:32.5000, lng:35.8600, status:'متاح'},
-  {id:'p5', type:'أرض', title:'أرض على تلة بإطلالة', region:'الحصن - قرب الدوار', size:750, price:41000,
+   images:['img/prop2.jpg','img/olive.jpg'], lat:32.4720, lng:35.9010, status:'متاح'},
+  {id:'p3', type:'تجاري', title:'أرض تجارية على الشارع الرئيسي', region:'الحصن - وسط البلد', size:420, price:96000,
+   desc:'أرض تجارية على الشارع الرئيسي، واجهة 12 متر، حولها محلات وخدمات وحركة يومية. مناسبة لمحل أو مبنى تجاري.',
+   images:['img/com1.jpg'], lat:32.4895, lng:35.8785, status:'متاح'},
+  {id:'p4', type:'زراعي', title:'أرض زراعية 3 دونم مع بئر', region:'الحصن - السرو', size:3000, price:38000,
+   desc:'ثلاثة دونمات مزروعة، بئر ماء وخزان على الأرض، مسوّرة من ثلاث جهات، وطريق ترابي واصل لعندها.',
+   images:['img/olive.jpg'], lat:32.5000, lng:35.8600, status:'متاح'},
+  {id:'p5', type:'سكني', title:'أرض سكنية بإطلالة على البلد', region:'الحصن - الميدان', size:750, price:41000,
    desc:'أرض مرتفعة بإطلالة على البلد، مناسبة لبناء فيلا، الشارع أمامها 10 متر. إطلالة مفتوحة من الجهة الغربية.',
    images:['img/prop5.jpg'], lat:32.4880, lng:35.8850, status:'محجوز'},
-  {id:'p6', type:'شقة', title:'شقة 105 م² طابق ثاني', region:'إربد - شارع الجامعة', size:105, price:33500,
-   desc:'غرفتين نوم وصالة ومطبخ، بناء جديد 2024، قريبة من جامعة اليرموك والمواصلات. مناسبة للسكن أو الاستثمار.',
-   images:['img/prop6.jpg','img/prop7.jpg'], lat:32.5395, lng:35.8590, status:'متاح'}
+  {id:'p6', type:'تجاري', title:'أرض تجارية على شارع الجامعة', region:'إربد - شارع الجامعة', size:600, price:120000,
+   desc:'زاوية على شارع الجامعة، واجهتين، قريبة من الجامعة والمواصلات. منطقة تجارية حركة عالية.',
+   images:['img/com2.jpg'], lat:32.5395, lng:35.8590, status:'متاح'}
 ];
 
-const state = { all:[], settings:{...DEFAULT_SETTINGS}, type:'all', region:'all', price:'all', sort:'new', q:'' };
+const state = { all:[], settings:{...DEFAULT_SETTINGS}, type:'all', region:'all', area:'all', price:'all', sort:'new', q:'' };
 let mapObj = null;
 
 /* ---------- أدوات ---------- */
@@ -161,7 +161,7 @@ function waLink(text){
 }
 
 function generalMessage(){
-  return 'مرحباً لقطة للعقارات، شفت الكتالوج وحاب أستفسر عن العقارات المتاحة.\n(الكتالوج نسخة تجريبية)';
+  return 'مرحباً لقطة للعقارات، شفت كتالوج الأراضي وحاب أستفسر عن الأراضي المتاحة.\n(الكتالوج نسخة تجريبية)';
 }
 
 function propMessage(p){
@@ -175,6 +175,10 @@ function applyFilters(){
   let list = state.all.filter(p => {
     if (state.type !== 'all' && norm(p.type) !== norm(state.type)) return false;
     if (state.region !== 'all' && p.region !== state.region) return false;
+    if (state.area !== 'all'){
+      const [amin, amax] = state.area.split('-').map(Number);
+      if (p.size == null || p.size < amin || p.size > amax) return false;
+    }
     if (state.price !== 'all'){
       const [min, max] = state.price.split('-').map(Number);
       if (p.price == null || p.price < min || p.price > max) return false;
@@ -199,7 +203,7 @@ function cardHtml(p){
     <div class="card__media">
       ${first ? `<img src="${first}" alt="${p.title}" loading="lazy">` : ''}
       <div class="card__tags">
-        <span class="tag">${p.type}</span>
+        <span class="tag">أرض ${p.type}</span>
         ${p.status && norm(p.status) !== 'متاح' ? `<span class="tag ${statusCls}">${p.status}</span>` : ''}
       </div>
       ${p.images.length > 1 ? `<span class="card__count">${p.images.length} صور</span>` : ''}
@@ -224,7 +228,7 @@ function render(){
   grid.innerHTML = list.map(cardHtml).join('');
   $('#empty').hidden = list.length > 0;
   $('#count').textContent = list.length;
-  $('#countWord').textContent = list.length === 1 ? 'عقار' : 'عقارات';
+  $('#countWord').textContent = list.length === 1 ? 'أرض' : 'أراضي';
   $$('.card img').forEach(img => img.addEventListener('error', () => {
     img.closest('.card__media').style.background = '#E8E2D6';
     img.remove();
@@ -245,12 +249,12 @@ function openSheet(id){
   $('#sheetRegion').textContent = p.region;
   $('#sheetDesc').textContent = p.desc || '';
   $('#sheetBadges').innerHTML =
-    `<span class="tag">${p.type}</span>` +
+    `<span class="tag">أرض ${p.type}</span>` +
     (p.status && norm(p.status) !== 'متاح' ? `<span class="tag tag--status">${p.status}</span>` : `<span class="tag tag--status">متاح</span>`);
   $('#specs').innerHTML =
     `<div class="spec"><span>السعر</span><strong>${money(p.price)}</strong></div>
      <div class="spec"><span>المساحة</span><strong>${areaTxt(p.size)}</strong></div>
-     <div class="spec"><span>النوع</span><strong>${p.type}</strong></div>
+     <div class="spec"><span>نوع الأرض</span><strong>${p.type}</strong></div>
      <div class="spec"><span>المنطقة</span><strong style="font-size:13px">${p.region}</strong></div>`;
 
   const gallery = $('#gallery');
@@ -341,7 +345,7 @@ async function init(){
     $('#demoBar').lastElementChild.textContent = state.settings.demoNote;
     $('#demoNote').textContent = state.settings.demoNote;
   }
-  document.title = `${state.settings.company} — أراضي وشقق ومزارع في الحصن وإربد`;
+  document.title = `${state.settings.company} — أراضي للبيع في الحصن وإربد`;
 
   fillRegions();
   render();
@@ -362,6 +366,7 @@ async function init(){
     render();
   });
   $('#region').addEventListener('change', e => { state.region = e.target.value; render(); });
+  $('#area').addEventListener('change', e => { state.area = e.target.value; render(); });
   $('#price').addEventListener('change', e => { state.price = e.target.value; render(); });
   $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
 
@@ -372,8 +377,8 @@ async function init(){
   });
 
   $('#resetFilters').addEventListener('click', () => {
-    state.type='all'; state.region='all'; state.price='all'; state.q=''; state.sort='new';
-    $('#q').value=''; $('#region').value='all'; $('#price').value='all'; $('#sort').value='new';
+    state.type='all'; state.region='all'; state.area='all'; state.price='all'; state.q=''; state.sort='new';
+    $('#q').value=''; $('#region').value='all'; $('#area').value='all'; $('#price').value='all'; $('#sort').value='new';
     $$('.chip').forEach(c => c.classList.toggle('is-active', c.dataset.type === 'all'));
     render();
   });
